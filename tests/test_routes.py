@@ -7,6 +7,7 @@ def test_health(client):
 
 def test_meta_and_flags(client):
     from pathlib import Path
+
     from app.core.feature_flags import load_feature_flags
 
     assert client.get("/api/v1/meta").json()["data_version"]
