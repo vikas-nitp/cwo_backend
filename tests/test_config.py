@@ -13,6 +13,7 @@ from app.core.config import RuntimeSettings, load_runtime_settings
 
 # ── RuntimeSettings validation ─────────────────────────────────────────────────
 
+
 class TestRuntimeSettingsValidation:
     def test_defaults_are_dev_mode(self) -> None:
         s = RuntimeSettings()
@@ -59,6 +60,7 @@ class TestRuntimeSettingsValidation:
 
 
 # ── load_runtime_settings env var parsing ──────────────────────────────────────
+
 
 class TestLoadRuntimeSettings:
     def test_reads_app_env(self) -> None:
@@ -115,6 +117,7 @@ class TestLoadRuntimeSettings:
 
 
 # ── Railway-specific: production env checklist ────────────────────────────────
+
 
 class TestRailwayProductionChecklist:
     """Simulate the exact env vars set on Railway and verify the app accepts them."""
