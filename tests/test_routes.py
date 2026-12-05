@@ -107,8 +107,9 @@ def test_version_cache_headers_and_conditional_get(client, valid_search):
 
 def test_readiness_allows_no_offer_active_today(client, monkeypatch):
     repository = client.app.state.offer_repository
+    expected_count = len(repository.list_publishable())
     monkeypatch.setattr(repository, "list_offers", lambda **kwargs: [])
     response = client.get("/health/ready")
     assert response.status_code == 200
-    assert response.json()["offer_count"] == 28
+    assert response.json()["offer_count"] == expected_count
     assert response.json()["active_offer_count"] == 0
