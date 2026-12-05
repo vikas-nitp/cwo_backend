@@ -24,7 +24,7 @@ CAPS_TS = FRONTEND_ROOT / "src/config/featureCapabilities.ts"
 FF_JSON_FE = FRONTEND_ROOT / "src/data/generated/featureFlags.json"
 
 sys.path.insert(0, str(BACKEND_ROOT))
-from app.core.feature_flags import FeatureFlags, load_feature_flags
+from app.core.feature_flags import FeatureFlags, load_feature_flags  # noqa: E402
 
 
 def to_capability_key(flag_name: str) -> str:
@@ -38,9 +38,7 @@ def generate_capabilities_ts(flags_model: type[FeatureFlags]) -> str:
     return (
         'import type { FeatureFlags } from "@/contexts/FeatureFlagContext";\n\n'
         "export function resolveFeatureCapabilities(flags: FeatureFlags) {\n"
-        "  return {\n"
-        + "\n".join(lines)
-        + "\n  };\n}\n"
+        "  return {\n" + "\n".join(lines) + "\n  };\n}\n"
     )
 
 
