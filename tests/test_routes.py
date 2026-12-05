@@ -14,7 +14,7 @@ def test_meta_and_flags(client):
     flags = client.get("/api/v1/feature-flags").json()
     config_version = flags.pop("config_version")
     assert isinstance(config_version, str) and len(config_version) == 8
-    expected = load_feature_flags(Path("data/config/feature_flags.json")).model_dump()
+    expected = load_feature_flags(Path("data/config/controls.json")).model_dump()
     assert flags == expected
 
 
