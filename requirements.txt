@@ -1,5 +1,5 @@
-fastapi>=0.165.0,<0.166
+fastapi>=0.115.0
 uvicorn[standard]>=0.30.6
-pydantic>=2.14.0,<2.15
+pydantic>=2.10.0
 pyyaml>=6.0.0
 starlette>=0.41.0
