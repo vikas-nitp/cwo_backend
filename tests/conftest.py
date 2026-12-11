@@ -25,7 +25,6 @@ def client(monkeypatch):
     monkeypatch.setattr("app.services.offer_search_service.today_ist", lambda: date(2026, 10, 19))
     monkeypatch.setattr("app.api.routes.offers.today_ist", lambda: date(2026, 10, 19))
     monkeypatch.setattr("app.api.routes.health.today_ist", lambda: date(2026, 10, 19))
-    monkeypatch.setattr("app.repositories.file_offer_repository.today_ist", lambda: date(2026, 10, 19))
     with TestClient(app) as value:
         yield value
 

@@ -2,7 +2,6 @@ import json
 from datetime import date
 from pathlib import Path
 
-from app.core.dates import today_ist
 from app.core.logging import get_logger
 from app.domain.models import DataManifest, FacetSnapshot, Offer, OfferMetadata
 from app.domain.validity import is_publishable
@@ -87,7 +86,7 @@ class FileOfferRepository:
         ]
 
     def list_publishable(self) -> list[Offer]:
-        today = today_ist()
+        today = date.today()
         return [
             offer
             for offer in self._offers
