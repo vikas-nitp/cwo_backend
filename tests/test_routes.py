@@ -19,7 +19,7 @@ def test_meta_and_flags(client):
 
 
 def test_offers_pagination(client):
-    payload = client.get("/api/v1/offers?limit=2").json()
+    payload = client.get("/api/v1/offers?limit=2&active_on=2026-09-15").json()
     assert len(payload["offers"]) == 2
     assert payload["pagination"]["total"] >= 9
     assert payload["facets"]["platforms"]
@@ -30,7 +30,7 @@ def test_search_with_calculated_savings(client, valid_search):
     assert response.status_code == 200, response.text
     body = response.json()
     assert len(body["date_strip"]) == 7
-    assert body["date_strip"][0]["date"] == "2026-10-19"
+    assert body["date_strip"][0]["date"] == "2026-09-15"
     assert body["date_strip"][0]["display_text"]
     assert "estimated_savings" not in body["offers"][0]
 
@@ -54,7 +54,7 @@ def test_booking_comparison_is_flag_guarded(client, valid_search):
 def test_same_airport_and_offer_derived_date_range(client, valid_search):
     same = {**valid_search, "to": "DEL"}
     assert client.post("/api/v1/search", json=same).status_code == 422
-    # availability_end is 2030-12-31; 2031-01-01 is outside the offer range
+    # availability_end is 2027-03-31; 2031-01-01 is outside the offer range
     late = {**valid_search, "date": "2031-01-01"}
     response = client.post("/api/v1/search", json=late)
     assert response.status_code == 400
@@ -74,14 +74,13 @@ def test_not_found_uses_error_contract(client):
 
 
 def test_multi_select_filters_and_strict_bank(client):
-    # On 2026-10-19 (Monday): MMT+ICICI+CREDIT has 1 offer; BOB and CLE+ICICI have none
+    # On 2026-09-15: MMT+ICICI+CREDIT and MMT+BOB+CREDIT are active; CLEARTRIP has CLE-ICICI-6CD8C2
     response = client.get(
-        "/api/v1/offers?platform=MAKEMYTRIP&platform=CLEARTRIP&bank=ICICI&bank=BOB&payment_method=CREDIT"
+        "/api/v1/offers?platform=MAKEMYTRIP&platform=CLEARTRIP&bank=ICICI&bank=BOB&payment_method=CREDIT&active_on=2026-09-15"
     )
     assert response.status_code == 200
     offers = response.json()["offers"]
-    # Fixture: MMT-ICICI-001 (CREDIT), CT-ICICI-001 (CREDIT), CT-BOB-001 (CREDIT) match the filter
-    assert {"MMT-ICICI-001", "CT-ICICI-001", "CT-BOB-001"}.issuperset({offer["offer_id"] for offer in offers})
+    assert {offer["offer_id"] for offer in offers} == {"MAK-ICICI-9DD070", "MAK-BOB-FC049E", "CLE-ICICI-6CD8C2"}
     assert all(offer["bank_id"] in {"ICICI", "BOB"} for offer in offers)
 
 

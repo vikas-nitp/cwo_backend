@@ -72,7 +72,7 @@ def test_all_offers_toggle_and_readiness(client):
                 json={
                     "from": "DEL",
                     "to": "BLR",
-                    "date": "2026-10-19",
+                    "date": "2026-09-15",
                 },
             ).status_code
             == 200
