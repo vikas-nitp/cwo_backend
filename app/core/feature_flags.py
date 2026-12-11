@@ -14,7 +14,6 @@ class FeatureFlagConfigError(ValueError):
 class FeatureFlags(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
 
-    phase2UserFeaturesEnabled: bool = False
     publicAllOffersEnabled: bool = True
     couponCodeEnabled: bool = False
     flightInternationalEnabled: bool = False
@@ -64,6 +63,9 @@ def load_feature_flags(path: Path | None = None) -> FeatureFlags:
     # controls.json wraps flags under "featureFlags"; flat format is used directly
     if isinstance(payload, dict) and "featureFlags" in payload:
         payload = payload["featureFlags"]
+    # strip metadata keys (_generated, _readme, etc.) before Pydantic validation
+    if isinstance(payload, dict):
+        payload = {k: v for k, v in payload.items() if not k.startswith("_")}
     try:
         return FeatureFlags.model_validate(payload)
     except Exception as exc:

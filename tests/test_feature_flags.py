@@ -15,7 +15,6 @@ def write(path, payload):
 
 def valid(**changes):
     payload = {
-        "phase2UserFeaturesEnabled": False,
         "publicAllOffersEnabled": True,
         "couponCodeEnabled": False,
         "analyticsEnabled": True,
@@ -51,6 +50,27 @@ def test_missing_malformed_unknown_and_invalid_type(tmp_path):
         write(path, payload)
         with pytest.raises(FeatureFlagConfigError, match="invalid"):
             load_feature_flags(path)
+
+
+def test_generated_metadata_keys_are_stripped(tmp_path):
+    """_generated and other _ prefix keys must not reach Pydantic (extra=forbid)."""
+    path = tmp_path / "flags.json"
+    write(path, {**valid(), "_generated": "auto", "_readme": "do not edit"})
+    flags = load_feature_flags(path)
+    assert flags.publicAllOffersEnabled is True
+
+
+def test_controls_json_wrapper_format(tmp_path):
+    """controls.json wraps flags under 'featureFlags'; top-level metadata is ignored."""
+    path = tmp_path / "controls.json"
+    write(path, {
+        "_generated": "auto",
+        "_readme": "docs",
+        "platforms": {"supported": ["MAKEMYTRIP"]},
+        "featureFlags": {**valid(), "couponCodeEnabled": True},
+    })
+    flags = load_feature_flags(path)
+    assert flags.couponCodeEnabled is True
 
 
 @pytest.mark.parametrize("value", [False, True])
