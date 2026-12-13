@@ -5,7 +5,7 @@ on:
     - cron: '0 2 * * *'   # 2 am UTC daily
   workflow_dispatch:
   push:
-    branches: [fix/ci-pipeline-automation]   # TEMP: remove before merging to develop
+    branches: [fix/ci-pipeline-automation]  # TEMP: remove before merging to develop
     paths: ['.github/workflows/scrape-offers.yml']
 
 permissions:
