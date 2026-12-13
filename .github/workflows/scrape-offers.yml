@@ -4,9 +4,11 @@ on:
   schedule:
     - cron: '0 2 * * *'   # 2 am UTC daily
   workflow_dispatch:
-  push:
-    branches: [fix/ci-pipeline-automation]  # TEMP: remove before merging to develop
-    paths: ['.github/workflows/scrape-offers.yml']
+    inputs:
+      skip_scrape:
+        description: 'Skip scraper — use existing offers.csv (for bundle-only test)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -17,6 +19,8 @@ permissions:
 
 jobs:
   scrape:
+    # On schedule: always scrape. On dispatch: skip when skip_scrape=true.
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.skip_scrape }}
     runs-on: ubuntu-latest
 
     steps:
@@ -66,7 +70,9 @@ jobs:
           fi
 
   convert:
-    needs: scrape
+    needs: [scrape]
+    # Run when scrape succeeded normally OR was skipped (skip_scrape=true).
+    if: always() && (needs.scrape.result == 'success' || needs.scrape.result == 'skipped')
     runs-on: ubuntu-latest
 
     steps:
@@ -109,7 +115,8 @@ jobs:
           fi
 
   bundle:
-    needs: convert
+    needs: [convert]
+    if: always() && needs.convert.result == 'success'
     runs-on: ubuntu-latest
 
     steps:
