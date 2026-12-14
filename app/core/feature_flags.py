@@ -35,6 +35,7 @@ class FeatureFlags(BaseModel):
     FF_TIERED_DISCOUNT: bool = True
     FF_INSTAGRAM: bool = False
     FF_YOUTUBE: bool = False
+    FF_SMART_OFFER_HINTS: bool = False
 
     def version(self) -> str:
         payload = json.dumps(self.model_dump(), sort_keys=True, separators=(",", ":"))

@@ -30,6 +30,14 @@ def search(payload: SearchRequest, request: Request, response: Response):
                 "Booking amount comparison is currently unavailable.",
                 "booking_amount",
             )
+        if payload.category == "FLIGHT_INTERNATIONAL" and not flags.FF_FLIGHT_INTERNATIONAL:
+            return error_response(
+                request,
+                400,
+                "FLIGHT_INTERNATIONAL_DISABLED",
+                "International flight search is not available.",
+                "category",
+            )
         result = OfferSearchService(repository).search(
             payload,
             tiered_discount_enabled=flags.FF_TIERED_DISCOUNT,

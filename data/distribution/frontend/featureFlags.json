@@ -5,7 +5,7 @@
   "FF_TIERED_DISCOUNT": true,
   "FF_ANALYTICS": false,
   "FF_BOOKING_AMOUNT_COMPARISON": true,
-  "FF_VISITOR_COUNT": true,
+  "FF_VISITOR_COUNT": false,
   "FF_AUTH": false,
   "FF_SUBSCRIPTIONS": false,
   "FF_USER_CARDS": false,
@@ -19,5 +19,6 @@
   "FF_SPLASH_SCREEN": false,
   "FF_COOKIE_CONSENT": false,
   "FF_INSTAGRAM": false,
-  "FF_YOUTUBE": false
+  "FF_YOUTUBE": false,
+  "FF_SMART_OFFER_HINTS": false
 }

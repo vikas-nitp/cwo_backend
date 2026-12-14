@@ -329,6 +329,11 @@
             "title": "Ff Public All Offers",
             "type": "boolean"
           },
+          "FF_SMART_OFFER_HINTS": {
+            "default": false,
+            "title": "Ff Smart Offer Hints",
+            "type": "boolean"
+          },
           "FF_SPLASH_SCREEN": {
             "default": false,
             "title": "Ff Splash Screen",

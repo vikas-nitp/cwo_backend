@@ -54,7 +54,13 @@ REQUIRED = {
     "evidence_status",
     "publish_status",
 }
-BOOL_FIELDS = {"new_user_only", "login_required", "is_active"}
+BOOL_FIELDS = {
+    "new_user_only",
+    "login_required",
+    "is_active",
+    "is_open_ended",
+    "is_up_to",
+}
 NUMBER_FIELDS = {"discount_value", "max_discount", "min_transaction", "priority_score"}
 NULLABLE = {name for name, field in Offer.model_fields.items() if not field.is_required()}
 

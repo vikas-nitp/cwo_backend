@@ -51,6 +51,21 @@ def test_booking_comparison_is_flag_guarded(client, valid_search):
         client.app.state.feature_flags = original
 
 
+def test_international_search_is_flag_guarded(client, valid_search):
+    original = client.app.state.feature_flags
+    intl_payload = {**valid_search, "category": "FLIGHT_INTERNATIONAL"}
+    try:
+        client.app.state.feature_flags = original.model_copy(update={"FF_FLIGHT_INTERNATIONAL": False})
+        disabled = client.post("/api/v1/search", json=intl_payload)
+        assert disabled.status_code == 400
+        assert disabled.json()["error"]["code"] == "FLIGHT_INTERNATIONAL_DISABLED"
+        client.app.state.feature_flags = original.model_copy(update={"FF_FLIGHT_INTERNATIONAL": True})
+        enabled = client.post("/api/v1/search", json=intl_payload)
+        assert enabled.status_code == 200
+    finally:
+        client.app.state.feature_flags = original
+
+
 def test_same_airport_and_offer_derived_date_range(client, valid_search):
     same = {**valid_search, "to": "DEL"}
     assert client.post("/api/v1/search", json=same).status_code == 422
