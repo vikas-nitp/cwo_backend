@@ -61,7 +61,7 @@ class OfferCatalogService:
             "platform_ids": None if group == "platforms" else platforms or None,
             "bank_ids": None if group == "banks" else banks or None,
             "payment_methods": None if group == "payment_methods" else methods or None,
-            "booking_channels": None if group == "booking_channels" else channels or None,
+            "booking_channels": (None if group == "booking_channels" else channels or None),
             "categories": categories or None,
         }
         candidates = self.repository.list_offers(active_on=active_on, **filters)

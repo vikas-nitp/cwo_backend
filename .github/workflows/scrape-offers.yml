@@ -4,38 +4,18 @@ on:
   schedule:
     - cron: '0 2 * * *'   # 2 am UTC daily
   workflow_dispatch:
-    inputs:
-      skip_scrape:
-        description: 'Skip scraper — use existing offers.csv (for bundle-only test)'
-        type: boolean
-        default: false
 
 permissions:
   contents: write
 
-# Secret required: GH_PAT — a Personal Access Token with `repo` scope
-# for vikas-nitp/cardsage and vikas-nitp/cardwiseoffer.
-# Set it at: Settings → Secrets and variables → Actions → New repository secret
-
 jobs:
   scrape:
-    # On schedule: always scrape. On dispatch: skip when skip_scrape=true.
-    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.skip_scrape }}
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout cwo_backend
+      - name: Checkout repo
         uses: actions/checkout@v4
         with:
-          path: cwo_backend
-          fetch-depth: 0
-
-      - name: Checkout cardsage
-        uses: actions/checkout@v4
-        with:
-          repository: vikas-nitp/cardsage
-          path: cardsage
-          token: ${{ secrets.GH_PAT }}
           fetch-depth: 0
 
       - name: Set up Python 3.11
@@ -54,40 +34,29 @@ jobs:
         run: python -m cardsage run --source all
 
       - name: Commit cardsage output if changed
-        env:
-          GH_PAT: ${{ secrets.GH_PAT }}
-        working-directory: cardsage
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote set-url origin https://x-access-token:${GH_PAT}@github.com/vikas-nitp/cardsage.git
-          git add output/combined/ || true
+          git add cardsage/output/combined/ || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: scrape offers [skip ci]"
-            git push origin HEAD:${{ github.ref_name }}
+            git push
           else
-            echo "No cardsage output changes — skipping commit."
+            echo "No cardsage output changes to commit."
           fi
 
   convert:
-    needs: [scrape]
-    # Run when scrape succeeded normally OR was skipped (skip_scrape=true).
-    if: always() && (needs.scrape.result == 'success' || needs.scrape.result == 'skipped')
+    needs: scrape
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout cwo_backend
+      - name: Checkout repo
         uses: actions/checkout@v4
         with:
-          path: cwo_backend
           fetch-depth: 0
 
-      - name: Checkout cardsage (latest, includes scrape output)
-        uses: actions/checkout@v4
-        with:
-          repository: vikas-nitp/cardsage
-          path: cardsage
-          token: ${{ secrets.GH_PAT }}
+      - name: Pull latest commits (includes scrape job output)
+        run: git pull --rebase origin ${{ github.ref_name }}
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -102,71 +71,13 @@ jobs:
         run: python3 cwo_backend/scripts/cardsage_to_snapshot.py
 
       - name: Commit offer snapshot if changed
-        working-directory: cwo_backend
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/source/offers.csv
+          git add cwo_backend/data/source/offers.csv
           if ! git diff --cached --quiet; then
             git commit -m "chore: update offer snapshot [skip ci]"
-            git push origin HEAD:${{ github.ref_name }}
-          else
-            echo "No offer snapshot changes — skipping commit."
-          fi
-
-  bundle:
-    needs: [convert]
-    if: always() && needs.convert.result == 'success'
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout cwo_backend (latest, includes offer snapshot)
-        uses: actions/checkout@v4
-        with:
-          path: cwo_backend
-          fetch-depth: 0
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: pip
-
-      - name: Install cwo_backend dependencies
-        run: pip install -r cwo_backend/requirements.txt
-
-      - name: Build frontend data bundle
-        run: python3 cwo_backend/scripts/build_data_bundle.py
-
-      - name: Commit bundle to cwo_backend if changed
-        working-directory: cwo_backend
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/generated data/distribution/frontend
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: rebuild data bundle [skip ci]"
-            git push origin HEAD:${{ github.ref_name }}
-          else
-            echo "No data bundle changes — skipping commit."
-          fi
-
-      - name: Sync bundle to cardwiseoffer repo
-        env:
-          GH_PAT: ${{ secrets.GH_PAT }}
-        run: |
-          git clone --depth=1 \
-            https://x-access-token:${GH_PAT}@github.com/vikas-nitp/cardwiseoffer.git \
-            /tmp/cardwiseoffer
-          cp -f cwo_backend/data/distribution/frontend/*.json \
-            /tmp/cardwiseoffer/src/data/generated/
-          cd /tmp/cardwiseoffer
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/generated/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: sync frontend bundle from cwo_backend [skip ci]"
             git push
           else
-            echo "No frontend bundle changes — skipping sync."
+            echo "No offer snapshot changes to commit."
           fi

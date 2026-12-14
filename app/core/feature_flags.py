@@ -14,28 +14,27 @@ class FeatureFlagConfigError(ValueError):
 class FeatureFlags(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
 
-    phase2UserFeaturesEnabled: bool = False
-    publicAllOffersEnabled: bool = True
-    couponCodeEnabled: bool = False
-    flightInternationalEnabled: bool = False
-    cookieConsentEnabled: bool = False
-    analyticsEnabled: bool = True
-    bookingAmountComparisonEnabled: bool = False
-    visitorCountEnabled: bool = False
-    authEnabled: bool = False
-    howItWorksEnabled: bool = True
-    aboutEnabled: bool = True
-    contactEnabled: bool = True
-    privacyPolicyEnabled: bool = True
-    termsOfServiceEnabled: bool = True
-    splashScreenEnabled: bool = False
-    homeEntranceAnimationEnabled: bool = True
-    subscriptionsEnabled: bool = False
-    userCardsEnabled: bool = False
-    notificationsEnabled: bool = False
-    tieredDiscountEnabled: bool = True
-    instagramEnabled: bool = False
-    youtubeEnabled: bool = False
+    FF_PUBLIC_ALL_OFFERS: bool = True
+    FF_COUPON_CODE: bool = False
+    FF_FLIGHT_INTERNATIONAL: bool = False
+    FF_COOKIE_CONSENT: bool = False
+    FF_ANALYTICS: bool = True
+    FF_BOOKING_AMOUNT_COMPARISON: bool = False
+    FF_VISITOR_COUNT: bool = False
+    FF_AUTH: bool = False
+    FF_HOW_IT_WORKS: bool = True
+    FF_ABOUT: bool = True
+    FF_CONTACT: bool = True
+    FF_PRIVACY_POLICY: bool = True
+    FF_TERMS_OF_SERVICE: bool = True
+    FF_SPLASH_SCREEN: bool = False
+    FF_HOME_ENTRANCE_ANIMATION: bool = True
+    FF_SUBSCRIPTIONS: bool = False
+    FF_USER_CARDS: bool = False
+    FF_NOTIFICATIONS: bool = False
+    FF_TIERED_DISCOUNT: bool = True
+    FF_INSTAGRAM: bool = False
+    FF_YOUTUBE: bool = False
 
     def version(self) -> str:
         payload = json.dumps(self.model_dump(), sort_keys=True, separators=(",", ":"))
@@ -64,6 +63,9 @@ def load_feature_flags(path: Path | None = None) -> FeatureFlags:
     # controls.json wraps flags under "featureFlags"; flat format is used directly
     if isinstance(payload, dict) and "featureFlags" in payload:
         payload = payload["featureFlags"]
+    # strip metadata keys (_generated, _readme, etc.) before Pydantic validation
+    if isinstance(payload, dict):
+        payload = {k: v for k, v in payload.items() if not k.startswith("_")}
     try:
         return FeatureFlags.model_validate(payload)
     except Exception as exc:

@@ -32,8 +32,16 @@ def run(cmd: list[str], label: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Full offer sync pipeline")
-    parser.add_argument("--patch-only", action="store_true", help="Skip cardsage, re-patch existing files")
-    parser.add_argument("--export", action="store_true", help="Also export frontend bundle after patching")
+    parser.add_argument(
+        "--patch-only",
+        action="store_true",
+        help="Skip cardsage, re-patch existing files",
+    )
+    parser.add_argument(
+        "--export",
+        action="store_true",
+        help="Also export frontend bundle after patching",
+    )
     args = parser.parse_args()
 
     python = sys.executable

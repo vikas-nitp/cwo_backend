@@ -14,7 +14,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 import patch_cardsage_sync as pcs  # noqa: E402, I001
 
-
 # ── Helpers ────────────────────────────────────────────────────────────────────
 
 
@@ -227,8 +226,18 @@ class TestPatchOffers:
 class TestMainIntegration:
     def test_full_pipeline(self, tmp_path: Path) -> None:
         snap = [
-            {"offer_id": "AIR-SBI-482A4207", "payment_method": "NO_CARD", "bank_id": "SBI", "platform_id": "AIRINDIA"},
-            {"offer_id": "MMT-ICICI-XYZ", "payment_method": "CREDIT", "bank_id": "ICICI", "platform_id": "MAKEMYTRIP"},
+            {
+                "offer_id": "AIR-SBI-482A4207",
+                "payment_method": "NO_CARD",
+                "bank_id": "SBI",
+                "platform_id": "AIRINDIA",
+            },
+            {
+                "offer_id": "MMT-ICICI-XYZ",
+                "payment_method": "CREDIT",
+                "bank_id": "ICICI",
+                "platform_id": "MAKEMYTRIP",
+            },
         ]
         (tmp_path / "offers.snapshot.json").write_text(json.dumps(snap))
         (tmp_path / "manifest.json").write_text(

@@ -46,7 +46,7 @@ def _load_emails() -> set[str]:
 @router.post("/subscriptions/email")
 def subscribe_email(request: Request, body: EmailSubscribeRequest):
     flags = request.app.state.feature_flags
-    if flags is None or not flags.subscriptionsEnabled:
+    if flags is None or not flags.FF_SUBSCRIPTIONS:
         return JSONResponse(status_code=404, content={"error": {"code": "NOT_FOUND"}})
 
     email = body.email.strip()

@@ -22,7 +22,7 @@ def search(payload: SearchRequest, request: Request, response: Response):
         flags = request.app.state.feature_flags
         if flags is None:
             return error_response(request, 503, "CONFIG_NOT_READY", "Feature flags not loaded.")
-        if payload.booking_amount is not None and not flags.bookingAmountComparisonEnabled:
+        if payload.booking_amount is not None and not flags.FF_BOOKING_AMOUNT_COMPARISON:
             return error_response(
                 request,
                 400,
@@ -32,9 +32,9 @@ def search(payload: SearchRequest, request: Request, response: Response):
             )
         result = OfferSearchService(repository).search(
             payload,
-            tiered_discount_enabled=flags.tieredDiscountEnabled,
+            tiered_discount_enabled=flags.FF_TIERED_DISCOUNT,
         )
-        if not flags.couponCodeEnabled:
+        if not flags.FF_COUPON_CODE:
             result = result.model_copy(
                 update={"offers": [offer.model_copy(update={"coupon_code": None}) for offer in result.offers]}
             )

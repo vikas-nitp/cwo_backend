@@ -46,7 +46,7 @@ def offers(
             "FEATURE_CONFIG_INVALID",
             "Feature configuration is not ready.",
         )
-    if not flags.publicAllOffersEnabled:
+    if not flags.FF_PUBLIC_ALL_OFFERS:
         return error_response(
             request,
             403,
@@ -76,7 +76,7 @@ def offers(
             page=page,
             limit=limit,
         )
-        if not flags.couponCodeEnabled:
+        if not flags.FF_COUPON_CODE:
             result = result.model_copy(
                 update={"offers": [offer.model_copy(update={"coupon_code": None}) for offer in result.offers]}
             )

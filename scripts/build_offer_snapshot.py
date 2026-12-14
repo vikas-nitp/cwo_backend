@@ -251,7 +251,7 @@ def build_records(
                     "sheet": record.sheet,
                     "location": record.location,
                     "offer_id": record.data.get("offer_id"),
-                    "code": "DUPLICATE_OFFER_ID" if "duplicate offer_id" in message else "SOURCE_VALIDATION_FAILED",
+                    "code": ("DUPLICATE_OFFER_ID" if "duplicate offer_id" in message else "SOURCE_VALIDATION_FAILED"),
                     "message": message,
                 }
             )
@@ -281,7 +281,7 @@ def build_records(
         "categories": sorted({o.category for o in publishable}),
         "booking_channels": sorted({o.booking_channel for o in publishable}),
         "airports": json.loads((ROOT / "data/airports.json").read_text()),
-        "availability_start": availability_start.isoformat() if availability_start else None,
+        "availability_start": (availability_start.isoformat() if availability_start else None),
         "availability_end": availability_end.isoformat() if availability_end else None,
         "dataset_last_updated_at": version_date.isoformat(),
     }
