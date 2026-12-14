@@ -70,6 +70,15 @@ jobs:
       - name: Convert cardsage output to offer snapshot
         run: python3 cwo_backend/scripts/cardsage_to_snapshot.py
 
+      - name: Verify minimum offer count
+        run: |
+          count=$(tail -n +2 cwo_backend/data/source/offers.csv | wc -l | tr -d ' ')
+          echo "Offer count after conversion: $count"
+          if [ "$count" -lt 50 ]; then
+            echo "ERROR: Only $count offers — below minimum threshold of 50. Scrape may have failed or been blocked."
+            exit 1
+          fi
+
       - name: Commit offer snapshot if changed
         run: |
           git config user.name  "github-actions[bot]"
