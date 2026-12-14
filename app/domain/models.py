@@ -79,6 +79,8 @@ class Offer(BaseModel):
     last_verified_at: date | None = None
     priority_score: int = 0
     is_active: bool = True
+    is_open_ended: bool = False
+    is_up_to: bool = False
     publish_status: PublishStatus
     extra: dict[str, Any] = Field(default_factory=dict)
     discount_tiers: list[DiscountTier] | None = None

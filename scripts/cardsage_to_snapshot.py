@@ -314,6 +314,8 @@ def _to_row(offer: dict[str, Any]) -> dict[str, str]:
         "last_verified_at": last_verified,
         "priority_score": str(int(confidence * 100)),
         "is_active": is_active,
+        "is_open_ended": str(bool(offer.get("is_open_ended") or False)).lower(),
+        "is_up_to": str(bool(offer.get("is_up_to") or False)).lower(),
         "publish_status": publish_st,
     }
 
