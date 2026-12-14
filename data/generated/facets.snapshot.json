@@ -1,191 +1,89 @@
 {
-  "data_version": "2026-09-23-49c951c24f40",
-  "active_on": "2026-09-23",
+  "data_version": "2026-12-14-d65a4e36771c",
+  "active_on": "2026-12-14",
   "platforms": {
+    "AIRINDIA": {
+      "count": 5
+    },
     "CLEARTRIP": {
-      "offer_count": 9,
-      "banks": [
-        "AXIS",
-        "ICICI"
-      ],
-      "payment_methods": [
-        "CREDIT",
-        "NO_CARD"
-      ],
-      "booking_channels": [
-        "WEB_AND_APP"
-      ]
+      "count": 6
+    },
+    "EASEMYTRIP": {
+      "count": 29
+    },
+    "IXIGO": {
+      "count": 9
     },
     "MAKEMYTRIP": {
-      "offer_count": 15,
-      "banks": [
-        "BOB",
-        "CANARA",
-        "FEDERAL",
-        "HDFC",
-        "HSBC",
-        "ICICI",
-        "IDFC",
-        "INDUSIND",
-        "KOTAK",
-        "ONECARD",
-        "PNB"
-      ],
-      "payment_methods": [
-        "CREDIT",
-        "DEBIT"
-      ],
-      "booking_channels": [
-        "WEB_AND_APP"
-      ]
+      "count": 20
+    },
+    "PAYTM": {
+      "count": 5
+    },
+    "YATRA": {
+      "count": 15
     }
   },
   "banks": {
+    "ICICI": {
+      "count": 9
+    },
+    "AUBANK": {
+      "count": 7
+    },
+    "DBS": {
+      "count": 7
+    },
     "AXIS": {
-      "offer_count": 1,
-      "platforms": [
-        "CLEARTRIP"
-      ],
-      "payment_methods": [
-        "CREDIT"
-      ],
-      "booking_channels": [
-        "WEB_AND_APP"
-      ]
-    },
-    "BOB": {
-      "offer_count": 1,
-      "platforms": [
-        "MAKEMYTRIP"
-      ],
-      "payment_methods": [
-        "CREDIT"
-      ],
-      "booking_channels": [
-        "WEB_AND_APP"
-      ]
-    },
-    "CANARA": {
-      "offer_count": 1,
-      "platforms": [
-        "MAKEMYTRIP"
-      ],
-      "payment_methods": [
-        "CREDIT"
-      ],
-      "booking_channels": [
-        "WEB_AND_APP"
-      ]
-    },
-    "FEDERAL": {
-      "offer_count": 1,
-      "platforms": [
-        "MAKEMYTRIP"
-      ],
-      "payment_methods": [
-        "CREDIT"
-      ],
-      "booking_channels": [
-        "WEB_AND_APP"
-      ]
+      "count": 6
     },
     "HDFC": {
-      "offer_count": 1,
-      "platforms": [
-        "MAKEMYTRIP"
-      ],
-      "payment_methods": [
-        "CREDIT"
-      ],
-      "booking_channels": [
-        "WEB_AND_APP"
-      ]
+      "count": 6
+    },
+    "YES": {
+      "count": 6
     },
     "HSBC": {
-      "offer_count": 3,
-      "platforms": [
-        "MAKEMYTRIP"
-      ],
-      "payment_methods": [
-        "CREDIT"
-      ],
-      "booking_channels": [
-        "WEB_AND_APP"
-      ]
-    },
-    "ICICI": {
-      "offer_count": 2,
-      "platforms": [
-        "CLEARTRIP",
-        "MAKEMYTRIP"
-      ],
-      "payment_methods": [
-        "CREDIT"
-      ],
-      "booking_channels": [
-        "WEB_AND_APP"
-      ]
-    },
-    "IDFC": {
-      "offer_count": 1,
-      "platforms": [
-        "MAKEMYTRIP"
-      ],
-      "payment_methods": [
-        "CREDIT"
-      ],
-      "booking_channels": [
-        "WEB_AND_APP"
-      ]
-    },
-    "INDUSIND": {
-      "offer_count": 2,
-      "platforms": [
-        "MAKEMYTRIP"
-      ],
-      "payment_methods": [
-        "CREDIT",
-        "DEBIT"
-      ],
-      "booking_channels": [
-        "WEB_AND_APP"
-      ]
-    },
-    "KOTAK": {
-      "offer_count": 2,
-      "platforms": [
-        "MAKEMYTRIP"
-      ],
-      "payment_methods": [
-        "CREDIT"
-      ],
-      "booking_channels": [
-        "WEB_AND_APP"
-      ]
-    },
-    "ONECARD": {
-      "offer_count": 1,
-      "platforms": [
-        "MAKEMYTRIP"
-      ],
-      "payment_methods": [
-        "CREDIT"
-      ],
-      "booking_channels": [
-        "WEB_AND_APP"
-      ]
+      "count": 5
     },
     "PNB": {
-      "offer_count": 1,
-      "platforms": [
-        "MAKEMYTRIP"
-      ],
-      "payment_methods": [
-        "CREDIT"
-      ],
-      "booking_channels": [
-        "WEB_AND_APP"
-      ]
+      "count": 4
+    },
+    "KOTAK": {
+      "count": 4
+    },
+    "IDBI": {
+      "count": 4
+    },
+    "IDFC": {
+      "count": 4
+    },
+    "CANARA": {
+      "count": 3
+    },
+    "RBL": {
+      "count": 3
+    },
+    "AMEX": {
+      "count": 2
+    },
+    "FEDERAL": {
+      "count": 2
+    },
+    "BOB": {
+      "count": 2
+    },
+    "JK": {
+      "count": 2
+    },
+    "SBI": {
+      "count": 1
+    },
+    "INDUSIND": {
+      "count": 1
+    },
+    "SC": {
+      "count": 1
     }
   }
 }

@@ -1,20 +1,22 @@
 {
   "schema_version": "1.1",
-  "data_version": "2026-09-23-49c951c24f40",
-  "generated_at": "2026-09-23T00:00:00+00:00",
-  "source_count": 1,
-  "source_row_count": 24,
-  "accepted_row_count": 24,
-  "rejected_row_count": 0,
+  "contract_version": "1.1",
+  "source_owner": "cardsage",
+  "source_hash": "d65a4e36771c",
+  "data_version": "2026-12-14-d65a4e36771c",
+  "generated_at": "2026-12-14T08:46:46.894438+00:00",
+  "source_row_count": 107,
+  "source_count": 107,
+  "accepted_row_count": 89,
+  "rejected_row_count": 18,
   "supported_platforms": [
+    "AIRINDIA",
     "CLEARTRIP",
-    "MAKEMYTRIP"
+    "EASEMYTRIP",
+    "IXIGO",
+    "MAKEMYTRIP",
+    "PAYTM",
+    "YATRA"
   ],
-  "feature_config_version": "5eea43d7",
-  "record_count": 24,
-  "dataset_last_updated_at": "2026-09-23",
-  "source_owner": "backend",
-  "source_file": "data/source/catalogue.yml",
-  "source_hash": "sha256:de9c55e0662fa8a99a988bcbfa95c5a63caa4b4312cda8828fb7009cbc48f26f",
-  "contract_version": "1.1"
+  "dataset_last_updated_at": "2026-12-14"
 }
