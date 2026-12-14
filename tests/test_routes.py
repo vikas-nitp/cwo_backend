@@ -39,11 +39,11 @@ def test_booking_comparison_is_flag_guarded(client, valid_search):
     original = client.app.state.feature_flags
     payload = {**valid_search, "booking_amount": 6500}
     try:
-        client.app.state.feature_flags = original.model_copy(update={"bookingAmountComparisonEnabled": False})
+        client.app.state.feature_flags = original.model_copy(update={"FF_BOOKING_AMOUNT_COMPARISON": False})
         disabled = client.post("/api/v1/search", json=payload)
         assert disabled.status_code == 400
         assert disabled.json()["error"]["code"] == "BOOKING_COMPARISON_DISABLED"
-        client.app.state.feature_flags = original.model_copy(update={"bookingAmountComparisonEnabled": True})
+        client.app.state.feature_flags = original.model_copy(update={"FF_BOOKING_AMOUNT_COMPARISON": True})
         enabled = client.post("/api/v1/search", json=payload)
         assert enabled.status_code == 200
         assert enabled.json()["offers"][0]["estimated_savings"] is not None
@@ -80,7 +80,11 @@ def test_multi_select_filters_and_strict_bank(client):
     )
     assert response.status_code == 200
     offers = response.json()["offers"]
-    assert {offer["offer_id"] for offer in offers} == {"MAK-ICICI-9DD070", "MAK-BOB-FC049E", "CLE-ICICI-6CD8C2"}
+    assert {offer["offer_id"] for offer in offers} == {
+        "MAK-ICICI-9DD070",
+        "MAK-BOB-FC049E",
+        "CLE-ICICI-6CD8C2",
+    }
     assert all(offer["bank_id"] in {"ICICI", "BOB"} for offer in offers)
 
 
