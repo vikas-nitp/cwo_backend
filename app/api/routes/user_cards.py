@@ -91,14 +91,19 @@ def _not_enabled_response():
 @router.post("/user/cards")
 def save_card(request: Request, body: SaveCardRequest):
     flags = request.app.state.feature_flags
-    if flags is None or not flags.userCardsEnabled:
+    if flags is None or not flags.FF_USER_CARDS:
         return _not_enabled_response()
 
     existing = _load_cards()
     if len(existing) >= _MAX_CARDS:
         return JSONResponse(
             status_code=422,
-            content={"error": {"code": "CARD_LIMIT_REACHED", "message": f"Maximum {_MAX_CARDS} cards allowed"}},
+            content={
+                "error": {
+                    "code": "CARD_LIMIT_REACHED",
+                    "message": f"Maximum {_MAX_CARDS} cards allowed",
+                }
+            },
         )
 
     card_id = str(uuid.uuid4())
@@ -118,7 +123,7 @@ def save_card(request: Request, body: SaveCardRequest):
 @router.get("/user/cards")
 def list_cards(request: Request):
     flags = request.app.state.feature_flags
-    if flags is None or not flags.userCardsEnabled:
+    if flags is None or not flags.FF_USER_CARDS:
         return _not_enabled_response()
 
     return {"cards": _load_cards()}
@@ -127,13 +132,16 @@ def list_cards(request: Request):
 @router.delete("/user/cards/{card_id}")
 def delete_card(card_id: str, request: Request):
     flags = request.app.state.feature_flags
-    if flags is None or not flags.userCardsEnabled:
+    if flags is None or not flags.FF_USER_CARDS:
         return _not_enabled_response()
 
     cards = _load_cards()
     new_cards = [c for c in cards if c.get("card_id") != card_id]
     if len(new_cards) == len(cards):
-        return JSONResponse(status_code=404, content={"error": {"code": "NOT_FOUND", "message": "Card not found"}})
+        return JSONResponse(
+            status_code=404,
+            content={"error": {"code": "NOT_FOUND", "message": "Card not found"}},
+        )
 
     _save_cards(new_cards)
     return {"deleted": True}
@@ -145,7 +153,7 @@ def delete_card(card_id: str, request: Request):
 @router.post("/user/notification-prefs")
 def save_notification_prefs(request: Request, body: NotificationPrefsRequest):
     flags = request.app.state.feature_flags
-    if flags is None or not flags.notificationsEnabled:
+    if flags is None or not flags.FF_NOTIFICATIONS:
         return _not_enabled_response()
 
     prefs = {"notify_expiring": body.notify_expiring, "notify_new": body.notify_new}
@@ -157,7 +165,7 @@ def save_notification_prefs(request: Request, body: NotificationPrefsRequest):
 @router.get("/user/notification-prefs")
 def get_notification_prefs(request: Request):
     flags = request.app.state.feature_flags
-    if flags is None or not flags.notificationsEnabled:
+    if flags is None or not flags.FF_NOTIFICATIONS:
         return _not_enabled_response()
 
     return _load_prefs()

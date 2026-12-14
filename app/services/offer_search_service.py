@@ -92,7 +92,7 @@ class OfferSearchService:
                         "estimated_savings": item.estimate.estimated_savings,
                         "estimated_final_amount": item.estimate.estimated_final_amount,
                         "savings_label": item.estimate.savings_label,
-                        "amount_eligible": item.estimate.eligible if request.booking_amount is not None else None,
+                        "amount_eligible": (item.estimate.eligible if request.booking_amount is not None else None),
                         "comparison_text": (
                             f"Save ₹{item.savings_delta:,.0f} more"
                             if request.booking_amount is not None
@@ -117,7 +117,7 @@ class OfferSearchService:
                 categories=[request.category],
             )
             amounts = [
-                offer.max_discount if offer.max_discount is not None else offer.discount_value
+                (offer.max_discount if offer.max_discount is not None else offer.discount_value)
                 for offer in strip_offers
                 if offer.discount_type == "FLAT" or offer.max_discount is not None
             ]

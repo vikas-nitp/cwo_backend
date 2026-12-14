@@ -259,119 +259,114 @@
       "FeatureFlagsResponse": {
         "additionalProperties": false,
         "properties": {
-          "aboutEnabled": {
+          "FF_ABOUT": {
             "default": true,
-            "title": "Aboutenabled",
+            "title": "Ff About",
             "type": "boolean"
           },
-          "analyticsEnabled": {
+          "FF_ANALYTICS": {
             "default": true,
-            "title": "Analyticsenabled",
+            "title": "Ff Analytics",
             "type": "boolean"
           },
-          "authEnabled": {
+          "FF_AUTH": {
             "default": false,
-            "title": "Authenabled",
+            "title": "Ff Auth",
             "type": "boolean"
           },
-          "bookingAmountComparisonEnabled": {
+          "FF_BOOKING_AMOUNT_COMPARISON": {
             "default": false,
-            "title": "Bookingamountcomparisonenabled",
+            "title": "Ff Booking Amount Comparison",
+            "type": "boolean"
+          },
+          "FF_CONTACT": {
+            "default": true,
+            "title": "Ff Contact",
+            "type": "boolean"
+          },
+          "FF_COOKIE_CONSENT": {
+            "default": false,
+            "title": "Ff Cookie Consent",
+            "type": "boolean"
+          },
+          "FF_COUPON_CODE": {
+            "default": false,
+            "title": "Ff Coupon Code",
+            "type": "boolean"
+          },
+          "FF_FLIGHT_INTERNATIONAL": {
+            "default": false,
+            "title": "Ff Flight International",
+            "type": "boolean"
+          },
+          "FF_HOME_ENTRANCE_ANIMATION": {
+            "default": true,
+            "title": "Ff Home Entrance Animation",
+            "type": "boolean"
+          },
+          "FF_HOW_IT_WORKS": {
+            "default": true,
+            "title": "Ff How It Works",
+            "type": "boolean"
+          },
+          "FF_INSTAGRAM": {
+            "default": false,
+            "title": "Ff Instagram",
+            "type": "boolean"
+          },
+          "FF_NOTIFICATIONS": {
+            "default": false,
+            "title": "Ff Notifications",
+            "type": "boolean"
+          },
+          "FF_PRIVACY_POLICY": {
+            "default": true,
+            "title": "Ff Privacy Policy",
+            "type": "boolean"
+          },
+          "FF_PUBLIC_ALL_OFFERS": {
+            "default": true,
+            "title": "Ff Public All Offers",
+            "type": "boolean"
+          },
+          "FF_SPLASH_SCREEN": {
+            "default": false,
+            "title": "Ff Splash Screen",
+            "type": "boolean"
+          },
+          "FF_SUBSCRIPTIONS": {
+            "default": false,
+            "title": "Ff Subscriptions",
+            "type": "boolean"
+          },
+          "FF_TERMS_OF_SERVICE": {
+            "default": true,
+            "title": "Ff Terms Of Service",
+            "type": "boolean"
+          },
+          "FF_TIERED_DISCOUNT": {
+            "default": true,
+            "title": "Ff Tiered Discount",
+            "type": "boolean"
+          },
+          "FF_USER_CARDS": {
+            "default": false,
+            "title": "Ff User Cards",
+            "type": "boolean"
+          },
+          "FF_VISITOR_COUNT": {
+            "default": false,
+            "title": "Ff Visitor Count",
+            "type": "boolean"
+          },
+          "FF_YOUTUBE": {
+            "default": false,
+            "title": "Ff Youtube",
             "type": "boolean"
           },
           "config_version": {
             "title": "Config Version",
             "type": "string"
-          },
-          "contactEnabled": {
-            "default": true,
-            "title": "Contactenabled",
-            "type": "boolean"
-          },
-          "cookieConsentEnabled": {
-            "default": false,
-            "title": "Cookieconsentenabled",
-            "type": "boolean"
-          },
-          "couponCodeEnabled": {
-            "default": false,
-            "title": "Couponcodeenabled",
-            "type": "boolean"
-          },
-          "flightInternationalEnabled": {
-            "default": false,
-            "title": "Flightinternationalenabled",
-            "type": "boolean"
-          },
-          "homeEntranceAnimationEnabled": {
-            "default": true,
-            "title": "Homeentranceanimationenabled",
-            "type": "boolean"
-          },
-          "howItWorksEnabled": {
-            "default": true,
-            "title": "Howitworksenabled",
-            "type": "boolean"
-          },
-          "instagramEnabled": {
-            "default": false,
-            "title": "Instagramenabled",
-            "type": "boolean"
-          },
-          "notificationsEnabled": {
-            "default": false,
-            "title": "Notificationsenabled",
-            "type": "boolean"
-          },
-          "phase2UserFeaturesEnabled": {
-            "default": false,
-            "title": "Phase2Userfeaturesenabled",
-            "type": "boolean"
-          },
-          "privacyPolicyEnabled": {
-            "default": true,
-            "title": "Privacypolicyenabled",
-            "type": "boolean"
-          },
-          "publicAllOffersEnabled": {
-            "default": true,
-            "title": "Publicalloffersenabled",
-            "type": "boolean"
-          },
-          "splashScreenEnabled": {
-            "default": false,
-            "title": "Splashscreenenabled",
-            "type": "boolean"
-          },
-          "subscriptionsEnabled": {
-            "default": false,
-            "title": "Subscriptionsenabled",
-            "type": "boolean"
-          },
-          "termsOfServiceEnabled": {
-            "default": true,
-            "title": "Termsofserviceenabled",
-            "type": "boolean"
-          },
-          "tieredDiscountEnabled": {
-            "default": true,
-            "title": "Tiereddiscountenabled",
-            "type": "boolean"
-          },
-          "userCardsEnabled": {
-            "default": false,
-            "title": "Usercardsenabled",
-            "type": "boolean"
-          },
-          "visitorCountEnabled": {
-            "default": false,
-            "title": "Visitorcountenabled",
-            "type": "boolean"
-          },
-          "youtubeEnabled": {
-            "default": false,
-            "title": "Youtubeenabled",
-            "type": "boolean"
           }
         },
         "required": [

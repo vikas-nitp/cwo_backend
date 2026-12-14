@@ -88,12 +88,14 @@ def rank_offers(
             e,
             kind,
             i,
-            e.estimated_savings - baseline
-            if baseline is not None
-            and e.eligible
-            and e.estimated_savings is not None
-            and e.estimated_savings > baseline
-            else None,
+            (
+                e.estimated_savings - baseline
+                if baseline is not None
+                and e.eligible
+                and e.estimated_savings is not None
+                and e.estimated_savings > baseline
+                else None
+            ),
         )
         for i, (o, e, kind) in enumerate(result, 1)
     ]

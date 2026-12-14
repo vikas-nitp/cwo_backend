@@ -18,7 +18,7 @@ def _evict(sessions: dict[str, float]) -> None:
 @router.get("/visitors/count")
 def visitor_count(request: Request):
     flags = request.app.state.feature_flags
-    if flags is None or not flags.visitorCountEnabled:
+    if flags is None or not flags.FF_VISITOR_COUNT:
         return JSONResponse(status_code=404, content={"error": {"code": "NOT_FOUND"}})
 
     sessions: dict[str, float] = request.app.state.visitor_sessions

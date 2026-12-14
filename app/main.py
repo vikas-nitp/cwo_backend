@@ -153,6 +153,6 @@ if __name__ == "__main__":
         host="0.0.0.0",
         port=8001,
         reload=is_dev,  # Auto-reload only in dev
-        reload_dirs=["app", "data"] if is_dev else None,  # watch data/ so sync triggers reload
+        reload_dirs=(["app", "data"] if is_dev else None),  # watch data/ so sync triggers reload
         log_level="debug" if is_dev else "info",
     )
